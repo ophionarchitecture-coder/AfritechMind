@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -39,6 +39,10 @@ class OllamaService:
         headers = {
             "Content-Type": "application/json",
         }
+
+        auth_token = os.getenv("OLLAMA_AUTH_TOKEN")
+        if auth_token:
+            headers["Authorization"] = f"Bearer {auth_token}"
 
         data = None
 
@@ -157,3 +161,4 @@ if __name__ == "__main__":
     except (OllamaError, ValueError) as error:
         print(f"\nLOCAL AI TEST FAILED: {error}")
         raise SystemExit(1)
+
