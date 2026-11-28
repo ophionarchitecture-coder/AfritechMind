@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09131f">
+  <meta name="description" content="AfriTechMind - Your everyday digital companion for learning, business and money management.">
+  <title>AfriTechMind | Think smarter. Move forward.</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="afmStartupIntro" class="afm-startup" aria-label="AfriTechMind is starting">
+    <div class="afm-startup-orbit afm-orbit-one"></div>
+    <div class="afm-startup-orbit afm-orbit-two"></div>
+    <div class="afm-startup-content">
+      <div class="afm-startup-logo-wrap">
+        <div class="afm-startup-pulse"></div>
+        <img src="./assets/icon.svg" class="afm-startup-logo" alt="">
+      </div>
+      <div class="afm-startup-brand">AfriTech<span>Mind</span></div>
+      <p class="afm-startup-tagline">THINK SMARTER. MOVE FORWARD.</p>
+      <div class="afm-startup-status" id="afmStartupStatus" aria-live="polite">
+        Initializing your workspace
+      </div>
+      <div class="afm-startup-progress">
+        <div class="afm-startup-progress-fill"></div>
+      </div>
+      <button type="button" class="afm-startup-skip" id="afmStartupSkip">
+        Skip intro
+      </button>
+    </div>
+    <div class="afm-startup-footer">YOUR EVERYDAY DIGITAL COMPANION</div>
+  </div>
+  <section id="entryScreen" class="entry-screen" aria-labelledby="entryTitle">
+    <div class="entry-panel">
+      <div class="entry-brand">
+        <img class="brand-symbol entry-brand-symbol" src="./assets/icon.svg" alt="AfriTechMind">
+        <span>AfriTechMind</span>
+      </div>
+      <span class="entry-eyebrow">YOUR EVERYDAY DIGITAL COMPANION</span>
+      <h1 id="entryTitle">Think smarter.<br><span>Move forward.</span></h1>
+      <p class="entry-description">
+        Learning, business and Stellar tools designed to help you make progress,
+        even when your internet doesn't.
+      </p>
+      <div class="entry-actions">
+        <button type="button" id="entryExplore" class="entry-primary">
+          Explore AfriTechMind
+        </button>
+        <button type="button" id="entryCreate" class="entry-secondary">
+          Create an account
+        </button>
+        <button type="button" id="entrySignIn" class="entry-text-button">
+          Already have an account? Sign in
+        </button>
+      </div>
+      <p class="entry-note">
+        You can explore the platform with illustrative demo information.
+        Demo data is not real money and cannot make transactions.
+      </p>
+    </div>
+    <div class="entry-side">
+      <div class="entry-orbit"><img src="./assets/icon.svg" alt="AfriTechMind symbol"></div>
+      <span class="entry-eyebrow">ONE CONNECTED WORKSPACE</span>
+      <h2>Learn. Build. Manage. Grow.</h2>
+      <p>Explore tools for learning, business and smarter financial decisions.</p>
+      <div class="entry-feature-list">
+        <span>? Learning and study tools</span>
+        <span>? Business support</span>
+        <span>? Budgeting and savings</span>
+        <span>? Stellar Testnet roadmap</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+
+    <header class="topbar">
+      <a href="#" class="brand">
+        <img class="brand-icon" src="./assets/icon.svg" alt="AfriTechMind">
+        <span>AfriTechMind</span>
+      </a>
+
+      <div class="workspace-switcher">
+        <label for="workspaceSwitcher">Workspace</label>
+        <select id="workspaceSwitcher" aria-label="Choose workspace">
+          <option value="personal">Personal Workspace</option>
+          <option value="merchant">Merchant Workspace</option>
+        </select>
+      </div>
+
+      <div class="connection">
+        <span id="connectionDot" class="connection-dot online"></span>
+        <span id="connectionText">Checking connection...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">YOUR EVERYDAY DIGITAL COMPANION</span>
+          <h1>Think smarter.<br><span>Move forward.</span></h1>
+          <p>
+            Learning, business and Stellar tools designed to work
+            even when your internet doesn't.
+          </p>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Platform status">
+        <article class="stat-card">
+          <span>OFFLINE READY</span>
+          <h2 id="offlineStatus">Checking...</h2>
+          <p>App availability</p>
+        </article>
+      </section>
+
+      <section class="toolkit">
+        <div class="section-heading">
+          <span class="eyebrow">YOUR TOOLKIT</span>
+          <h2>What would you like to do?</h2>
+        </div>
+
+        <div class="tools-grid">
+          <button class="tool-card" data-tool="explain">
+            <span class="tool-icon">EX</span>
+            <span class="tool-name">Explain</span>
+            <span class="tool-description">Make complex information simple.</span>
+            <span class="tool-link">Open workspace</span>
+          </button>
+
+          <button class="tool-card" data-tool="study">
+            <span class="tool-icon">ST</span>
+            <span class="tool-name">Study & Quiz</span>
+            <span class="tool-description">Learn, practise and test yourself.</span>
+            <span class="tool-link">Open workspace</span>
+          </button>
+
+          <button class="tool-card" data-tool="business">
+            <span class="tool-icon">BZ</span>
+            <span class="tool-name">Business Help</span>
+            <span class="tool-description">Turn ideas into practical action.</span>
+            <span class="tool-link">Open workspace</span>
+          </button>
+
+          <button class="tool-card" data-tool="financial-ai">
+  <span class="tool-icon">AI</span>
+  <span class="tool-name">Financial AI</span>
+  <span class="tool-description">Understand your money, savings and recent activity.</span>
+  <span class="tool-link">Explore tool</span>
+</button>
+<button class="tool-card" data-tool="stellar">
+            <span class="tool-icon">XLM</span>
+            <span class="tool-name">Stellar Wallet</span>
+            <span class="tool-description">Connect your wallet and explore Stellar Testnet.</span>
+            <span class="tool-link">Explore tool</span>
+          </button>
+          <button class="tool-card" data-tool="naira" type="button">
+            <span class="tool-icon">₦</span>
+            <span class="tool-name">Naira Wallet</span>
+            <span class="tool-description">View your NGN demo balance, ledger activity and Stellar connection.</span>
+            <span class="tool-link">Explore tool</span>
+          </button>
+
+          <button class="tool-card" data-tool="tribunal" type="button">
+            <span class="tool-icon">TRIBUNAL</span>
+            <span class="tool-name">Investment Tribunal</span>
+            <span class="tool-description">Assess crypto, stocks, businesses and investment opportunities.</span>
+            <span class="tool-link">Explore tool</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="workspace" id="workspace" hidden>
+        <div class="workspace-header">
+          <div>
+            <span class="eyebrow">YOUR WORKSPACE</span>
+            <h2 id="workspaceTitle">Workspace</h2>
+          </div>
+          <button class="close-button" id="closeWorkspace" type="button">
+            Close
+          </button>
+        </div>
+
+        <div id="workspaceContent"></div>
+      </section>
+
+
+    </main>
+
+    <footer>
+      <strong>AfriTechMind</strong>
+      <p>Built for access. Designed for progress.</p>
+      <span>Offline-first | Stellar roadmap</span>
+    </footer>
+
+  </div>
+
+  <script src="https://unpkg.com/@stellar/varial-sdk@7.0.0/build/index.min.js"></script>
+  <script src="./startup.js"></script>
+  <script src="./app.js"></script>
+    <script src="./wallet.js"></script>
+</body>
+</html>

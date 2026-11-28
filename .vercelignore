@@ -1,0 +1,15 @@
+﻿.venv
+**/.venv
+__pycache__
+**/__pycache__
+.pytest_cache
+**/.pytest_cache
+backups
+**/backups
+*.db
+*.sqlite
+*.sqlite3
+stellar-contracts/target
+**/target
+ai_models
+**/ai_models

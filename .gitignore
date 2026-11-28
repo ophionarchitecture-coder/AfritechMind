@@ -1,0 +1,62 @@
+# Secrets and environment files
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Databases and local data
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+instance/
+
+# Backups and temporary files
+backups/
+**/backups/
+*.bak
+*.tmp
+*.log
+app.backup.js
+app_backup*.js
+
+# Build outputs
+node_modules/
+dist/
+build/
+target/
+**/target/
+.vercel/
+.turbo/
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Private credentials and key material
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+secrets/
+
+# Local temporary working files
+*.bak_*
+*.before-*
+/apply_varial_patch.py

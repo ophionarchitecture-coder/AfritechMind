@@ -1,0 +1,8 @@
+[project]
+name = "afritechmind"
+version = "0.1.0"
+description = "An offline-aware digital companion for learning, business, finance, and Stellar tools."
+requires-python = ">=3.13,<3.14"
+
+[tool.vercel]
+entrypoint = "backend.server:app"

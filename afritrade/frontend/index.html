@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AfriTrade — Trust Across African Borders</title>
+  <meta name="description" content="AfriTrade: cross-border trade escrow on Stellar Testnet. Buyers and suppliers, protected. Testnet only — no real money." />
+  <style>
+    :root { --bg:#0b1420; --panel:#111e2c; --border:#26394b; --text:#edf4f8; --muted:#91a5b8; --green:#35d69a; --red:#ff747d; --gold:#f4c95d; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,sans-serif; }
+    header { padding:24px; border-bottom:1px solid var(--border); }
+    h1 { margin:0 0 6px; font-size:24px; } h2 { font-size:18px; margin:18px 0 8px; } h3 { font-size:15px; }
+    .muted { color:var(--muted); } .wrap { max-width:1000px; margin:0 auto; padding:20px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; margin:14px 0; }
+    label { display:block; margin:10px 0 4px; font-size:13px; color:var(--muted); }
+    input, textarea, select { width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); background:#0b1420; color:var(--text); }
+    button { margin-top:10px; padding:10px 16px; border:0; border-radius:8px; background:var(--green); color:#061a13; font-weight:800; cursor:pointer; }
+    button.secondary { background:#162536; color:var(--text); border:1px solid var(--border); }
+    .row { display:flex; gap:10px; flex-wrap:wrap; } .row > div { flex:1; min-width:180px; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; background:#162536; border:1px solid var(--border); font-size:12px; }
+    .warn { background:#2a1f0b; border:1px solid var(--gold); color:var(--gold); padding:10px; border-radius:8px; margin:10px 0; }
+    pre { white-space:pre-wrap; word-break:break-all; background:#0b1420; border:1px solid var(--border); border-radius:8px; padding:10px; font-size:12px; }
+    code { background:#0b1420; padding:1px 5px; border-radius:4px; }
+    .milestone { border:1px solid var(--border); border-radius:8px; padding:10px; margin:8px 0; }
+    .role { font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>AfriTrade <span class="pill">Stellar Testnet</span></h1>
+      <div class="muted">Trust Across African Borders · cross-border trade escrow · isolated AfriTechMind module</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="warn">
+      <strong>Testnet only — not real money.</strong> AfriTrade runs on Stellar <em>testnet</em>.
+      <strong>Never share secret keys / recovery phrases.</strong> Your own wallet (Varial/Freighter/Stellar CLI)
+      signs on-chain transactions; this app never sees or stores your secret key. Server re-verifies on-chain state.
+    </div>
+
+    <div class="card">
+      <h2>Connection</h2>
+      <label>AfriTechMind API base</label>
+      <input id="api" value="http://127.0.0.1:8000" />
+      <label>Escrow contract id (C…)</label>
+      <input id="contract" placeholder="CDV3J4QYMSMRWUGZJMYFFKU4J7ZOWBKVMHEEJKV66B7NGFZ3JLUT44GB" />
+      <label>Native XLM testnet SAC asset id</label>
+      <input id="asset" value="CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC" />
+      <div class="muted">Auth uses your existing AfriTechMind session token (<code>sessionStorage.afritechmind_access_token</code>).</div>
+      <button class="secondary" onclick="checkAuth()">Check sign-in</button>
+      <span id="authStatus" class="muted"></span>
+    </div>
+
+    <div class="card" id="roleCard">
+      <h2>Your role</h2>
+      <div class="role">Buyer creates + funds + confirms. Supplier accepts + submits evidence. Arbiter resolves disputes.</div>
+    </div>
+
+    <!-- BUYER: create order -->
+    <div class="card">
+      <h2>1. Create trade order <span class="role">(buyer)</span></h2>
+      <div class="row">
+        <div><label>Title</label><input id="title" placeholder="Cross-border cocoa shipment" /></div>
+        <div><label>Supplier email (AfriTechMind user)</label><input id="supplierEmail" placeholder="supplier@example.com" /></div>
+      </div>
+      <div class="row">
+        <div><label>Arbiter email (distinct 3rd party)</label><input id="arbiterEmail" placeholder="arbiter@example.com" /></div>
+        <div><label>Your Stellar public key (G…)</label><input id="buyerPk" placeholder="G…" /></div>
+      </div>
+      <div class="row">
+        <div><label>Supplier Stellar public key (G…)</label><input id="supplierPk" placeholder="G…" /></div>
+        <div><label>Arbiter Stellar public key (G…)</label><input id="arbiterPk" placeholder="G…" /></div>
+      </div>
+      <label>Total amount (base units, e.g. stroops; XLM = 10,000,000 per 1 XLM)</label>
+      <input id="total" value="10000000" />
+      <label>Milestones (JSON; amounts in base units; must sum to total)</label>
+      <textarea id="milestones" rows="3">[{"description":"Ship goods","amount":"4000000"},{"description":"Deliver to buyer","amount":"6000000"}]</textarea>
+      <button onclick="createOrder()">Create order (off-chain draft)</button>
+      <pre id="createOut"></pre>
+    </div>
+
+    <div class="card">
+      <h2>On-chain signing + server verification</h2>
+      <p class="muted">Your wallet signs on-chain; then paste the resulting <code>tx_hash</code> here. The backend independently re-reads the transaction + contract state before updating anything. Nothing is trusted from this UI.</p>
+      <label>Order id</label><input id="orderId" placeholder="AfriTrade order id" />
+      <label>On-chain order id</label><input id="onchainId" value="0" />
+      <div class="row">
+        <div><label>tx_hash (64-hex)</label><input id="txHash" placeholder="64-hex Stellar tx hash" /></div>
+      </div>
+
+      <h3>Link on-chain order <span class="role">(buyer/supplier, after on-chain create_order)</span></h3>
+      <button onclick="linkOnchain()">Verify + link on-chain</button>
+
+      <h3>2. Supplier accept <span class="role">(supplier, after on-chain accept_order)</span></h3>
+      <button onclick="post('accept', {})">Verify accepted</button>
+
+      <h3>3. Fund escrow <span class="role">(buyer, after on-chain fund_escrow)</span></h3>
+      <button onclick="post('fund', {tx_hash: val('txHash')})">Verify funded</button>
+
+      <h3>4. Milestone evidence <span class="role">(supplier, after on-chain submit_milestone)</span></h3>
+      <label>Milestone id</label><input id="milestoneId" value="0" />
+      <label>Evidence</label><input id="evidence" placeholder="e.g. bill of lading #123" />
+      <button onclick="evidence()">Verify evidence submitted</button>
+
+      <h3>5. Confirm delivery <span class="role">(buyer, after on-chain confirm_milestone)</span></h3>
+      <button onclick="post('milestones/' + val('milestoneId') + '/confirm', {tx_hash: val('txHash')})">Verify milestone released</button>
+
+      <h3>Dispute <span class="role">(buyer or supplier)</span></h3>
+      <label>Reason</label><input id="reason" placeholder="goods not as described" />
+      <button class="secondary" onclick="dispute()">Verify dispute raised</button>
+
+      <h3>Resolve dispute <span class="role">(arbiter only)</span></h3>
+      <label>Outcome</label>
+      <select id="outcome"><option>RefundBuyer</option><option>ReleaseSupplier</option><option>Split</option></select>
+      <button onclick="post('disputes/resolve', {outcome: val('outcome'), tx_hash: val('txHash')})">Verify resolution</button>
+
+      <h3>Sync</h3>
+      <button class="secondary" onclick="post('sync', {tx_hash: val('txHash') || null})">Re-read on-chain state</button>
+      <pre id="opOut"></pre>
+    </div>
+
+    <div class="card">
+      <h2>Order</h2>
+      <button class="secondary" onclick="loadOrder()">Reload</button>
+      <pre id="orderOut">No order loaded.</pre>
+      <h3>Verified transactions</h3>
+      <pre id="txOut">—</pre>
+    </div>
+
+    <p class="muted">AfriTrade is an isolated AfriTechMind module. It does not duplicate auth, users, wallets, or ledger.
+      On-chain <code>afritrade-escrow</code> contract is the source of truth. No secret keys. No real-money transfers. No production custody.</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
