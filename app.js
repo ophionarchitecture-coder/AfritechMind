@@ -765,7 +765,7 @@ async function requestLocalAI(prompt, button, result) {
   result.textContent = "Connecting to your local AI model...";
 
   try {
-    const response = await fetch("http://127.0.0.1:8000/api/ai/chat", {
+    const response = await fetch(window.AFRITECHMIND_API_BASE_URL + "/api/ai/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -1301,7 +1301,7 @@ const workspaces = {
 // MERCHANT WORKSPACE
 // --------------------------------------------
 
-const MERCHANT_API_BASE = "http://127.0.0.1:8000";
+const MERCHANT_API_BASE = window.AFRITECHMIND_API_BASE_URL;
 
 function escapeMerchantHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -1659,7 +1659,7 @@ function openWorkspace(tool) {
 
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/ai/financial-summary?public_key=" +
+          window.AFRITECHMIND_API_BASE_URL + "/api/ai/financial-summary?public_key=" +
             encodeURIComponent(publicKey),
           {
             method: "GET",
@@ -1752,7 +1752,7 @@ function openWorkspace(tool) {
       resultBox.replaceChildren();
 
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/tribunal/analyse", {
+        const response = await fetch(window.AFRITECHMIND_API_BASE_URL + "/api/tribunal/analyse", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ category, text })
@@ -1919,7 +1919,7 @@ Requirements:
       result.textContent = "Your local AI is preparing the lesson and quiz...";
 
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/ai/chat", {
+        const response = await fetch(window.AFRITECHMIND_API_BASE_URL + "/api/ai/chat", {
           method: "POST",
           headers: {"Content-Type": "application/json"},
           body: JSON.stringify({prompt})

@@ -213,6 +213,19 @@ The FastAPI application is exposed through the deployment entrypoint.
 
 Deployment still requires verification of the frontend/API routing, production environment variables, and a persistent production database.
 
+### Render
+
+For a Render Web Service using the repository root:
+
+- Build command: `pip install -r backend/requirements.txt`
+- Start command: `uvicorn backend.server:app --host 0.0.0.0 --port $PORT`
+- Set `DATABASE_URL` to the **rotated** PostgreSQL Internal Database URL from Render.
+- Set `JWT_SECRET` to a newly generated, unique secret.
+- Set `FRONTEND_ORIGINS` to the frontend's exact origin(s), comma-separated.
+- Before serving traffic, run `cd backend && alembic upgrade head` as the service's pre-deploy command and verify the migrations against a disposable database first.
+
+The backend maps standard `postgresql://` and `postgres://` URLs to the installed Psycopg 3 driver. Keep database credentials in Render's environment settings, not in source files or committed `.env` files.
+
 ### Important database limitation
 
 The local SQLite database is for development. Serverless function filesystems are not a durable database service.

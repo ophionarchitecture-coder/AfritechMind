@@ -3,7 +3,7 @@
 /* AFRITECHMIND ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ACCOUNT & WALLET EXPERIENCE */
 
 (() => {
-  const API = "http://127.0.0.1:8000";
+  const API = window.AFRITECHMIND_API_BASE_URL;
   const TOKEN_KEY = "afritechmind_access_token";
 
   let token = sessionStorage.getItem(TOKEN_KEY);

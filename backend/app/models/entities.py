@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+﻿from datetime import datetime, timezone
 from decimal import Decimal
 from uuid import uuid4
 
@@ -124,12 +124,14 @@ class Wallet(Base):
             "owner_user_id", "currency", "network",
             unique=True,
             sqlite_where=text("business_id IS NULL"),
+            postgresql_where=text("business_id IS NULL"),
         ),
         Index(
             "uq_business_wallet_business_currency_network",
             "business_id", "currency", "network",
             unique=True,
             sqlite_where=text("business_id IS NOT NULL"),
+            postgresql_where=text("business_id IS NOT NULL"),
         ),
     )
 
